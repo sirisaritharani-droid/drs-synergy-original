@@ -1,0 +1,28 @@
+{
+  "drugcomb_rows_total": 466033,
+  "drugcomb_rows_with_S": 466033,
+  "rows_both_drugs_have_all_modalities": 5388,
+  "rows_removed_no_cell_context": 820,
+  "rows_used": 4560,
+  "pairs_used": 2846,
+  "unique_drug_pairs": 84,
+  "rows_unmatched": 461473,
+  "drugs_in_drugcomb_subset": 4088,
+  "drugs_with_lincs_signature": 72,
+  "drugs_with_DS": 98,
+  "drugs_with_DRS": 47,
+  "drugs_with_structure": 98,
+  "drugs_used_in_models": 47,
+  "cells_in_drugcomb_subset": 112,
+  "cells_with_context": 83,
+  "cells_used": 79,
+  "cell_context_source": "gdsc_ic50_profile",
+  "resistance_score_available": false,
+  "filtering": [
+    "S score present",
+    "both drugs have structure + DS + DRS",
+    "cell line has context features",
+    "replicate blocks of the same unordered pair x cell averaged",
+    "drug_a == drug_b removed"
+  ]
+}

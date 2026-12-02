@@ -4,3 +4,7 @@ frontend/dist
 .venv
 data/raw
 .git
+models
+data/processed
+data/app.db
+**/.pytest_cache

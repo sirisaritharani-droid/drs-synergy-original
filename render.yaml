@@ -1,14 +1,15 @@
-# Render blueprint for the BACKEND (frontend -> Vercel, see frontend/vercel.json).
-# NOTE: the API reads trained models / results from disk. Render's free disk is ephemeral, so for a hosted demo either
-# commit small trained artefacts or attach a persistent disk and run the pipeline there. For the live viva, run locally.
+# Render blueprint for the BACKEND (frontend -> GitHub Pages, see .github/workflows/pages.yml).
+# The image bundles the trimmed artefacts in deploy/ (no RF / ExtraTrees / SVR / ensemble live models).
+# The free plan sleeps when idle (first request is slow) and its disk is ephemeral; that is fine because nothing is written that matters.
 services:
   - type: web
     name: drs-synergy-api
     runtime: docker
+    plan: free
     dockerfilePath: ./backend/Dockerfile
     dockerContext: .
     healthCheckPath: /api/health
     envVars:
       - { key: DRS_ROOT, value: /app }
-      - { key: CORS_ORIGINS, value: https://YOUR-FRONTEND.vercel.app }
+      - { key: CORS_ORIGINS, value: https://sirisaritharani-droid.github.io }
       - { key: DATABASE_URL, value: sqlite:////app/data/app.db }
