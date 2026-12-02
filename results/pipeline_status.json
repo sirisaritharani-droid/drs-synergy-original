@@ -1,0 +1,44 @@
+{
+  "signatures": {
+    "state": "done",
+    "detail": "DS for 98 drugs, DRS for 47 drugs (>= 6 cell lines)",
+    "updated": "2026-12-03 01:19:24",
+    "n_ds": 98,
+    "n_drs": 47,
+    "n_signatures": 9541,
+    "n_genes": 978
+  },
+  "chemistry": {
+    "state": "done",
+    "detail": "98 drugs featurised; 0 without a valid SMILES",
+    "updated": "2026-12-03 01:19:24",
+    "n": 98,
+    "failed": []
+  },
+  "dataset": {
+    "state": "done",
+    "detail": "2846 pair x cell records, 47 drugs, 79 cell lines",
+    "updated": "2026-12-03 01:19:25",
+    "rows_used": 4560,
+    "pairs_used": 2846
+  },
+  "benchmark": {
+    "state": "done",
+    "detail": "280 fold results",
+    "updated": "2026-12-03 01:31:13",
+    "n_rows": 2846,
+    "splits": [
+      "random",
+      "pair_group",
+      "cell_blind",
+      "drug_blind"
+    ],
+    "folds": 5
+  },
+  "training": {
+    "state": "done",
+    "detail": "36 models in registry",
+    "updated": "2026-12-03 01:32:43",
+    "n_models": 36
+  }
+}

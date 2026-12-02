@@ -1,0 +1,14 @@
+# Render blueprint for the BACKEND (frontend -> Vercel, see frontend/vercel.json).
+# NOTE: the API reads trained models / results from disk. Render's free disk is ephemeral, so for a hosted demo either
+# commit small trained artefacts or attach a persistent disk and run the pipeline there. For the live viva, run locally.
+services:
+  - type: web
+    name: drs-synergy-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - { key: DRS_ROOT, value: /app }
+      - { key: CORS_ORIGINS, value: https://YOUR-FRONTEND.vercel.app }
+      - { key: DATABASE_URL, value: sqlite:////app/data/app.db }

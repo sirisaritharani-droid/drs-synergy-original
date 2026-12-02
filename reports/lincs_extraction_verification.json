@@ -1,0 +1,26 @@
+{
+  "file": "GSE92742_Broad_LINCS_Level5_COMPZ.MODZ_n473647x12328.gctx",
+  "requested": 9541,
+  "n_columns": 473647,
+  "n_rows": 12328,
+  "matrix_shape": [
+    473647,
+    12328
+  ],
+  "fraction_columns_in_sig_info": 1.0,
+  "found": 9541,
+  "landmark_genes_found": 978,
+  "zscore_min": -10.000001907348633,
+  "zscore_max": 10.000001907348633,
+  "zscore_mean_abs": 0.9160100817680359,
+  "gates": {
+    "matrix_shape_matches_ids": true,
+    "columns_are_sig_ids": true,
+    "all_requested_found": true,
+    "978_landmark_genes": true,
+    "no_nan_or_inf": true,
+    "not_constant": true,
+    "duplicate_gene_symbols_absent": true
+  },
+  "passed": true
+}

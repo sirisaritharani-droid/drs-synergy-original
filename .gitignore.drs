@@ -1,0 +1,9 @@
+# append to your .gitignore
+.venv/
+node_modules/
+frontend/dist/
+__pycache__/
+data/raw/
+data/processed/lincs_level5_expression.csv
+data/app.db
+*.joblib

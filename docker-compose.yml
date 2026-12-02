@@ -1,0 +1,16 @@
+# docker compose up --build   ->  open http://localhost:3000
+# Your data, trained models and results stay on your disk (mounted below); the image contains only code.
+services:
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile }
+    environment:
+      DRS_ROOT: /app
+      DATABASE_URL: sqlite:////app/data/app.db      # for Postgres: postgresql+psycopg://user:pass@host/db
+      CORS_ORIGINS: http://localhost:3000
+    volumes: [ "./data:/app/data", "./models:/app/models", "./results:/app/results", "./reports:/app/reports" ]
+    ports: [ "8000:8000" ]
+    healthcheck: { test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/api/health')"], interval: 15s, timeout: 5s, retries: 10 }
+  frontend:
+    build: { context: ./frontend }
+    depends_on: [ backend ]
+    ports: [ "3000:80" ]

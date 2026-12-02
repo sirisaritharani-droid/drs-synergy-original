@@ -1,0 +1,13 @@
+.venv/
+node_modules/
+frontend/dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# large / regenerable data and artifacts (not for GitHub)
+data/raw/
+data/processed/
+data/app.db
+models/*.joblib
+.env
