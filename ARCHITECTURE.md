@@ -4,6 +4,10 @@ Predicts cancer drug-pair synergy (DrugComb S score) from gene expression (LINCS
 
 ## 1. System overview
 
+![DRS-Synergy AI system architecture](architecture.png)
+
+The same structure as editable Mermaid:
+
 ```mermaid
 flowchart LR
   subgraph Offline["Offline pipeline (src/drs, CLI)"]
