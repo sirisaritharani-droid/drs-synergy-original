@@ -11,7 +11,7 @@ export const NAV = [
   { to: '/app/explain', label: 'Explainable AI', icon: Brain },
   { to: '/app/models', label: 'Model Comparison', icon: BarChart3 },
   { to: '/app/biology', label: 'Biological Insights', icon: Dna },
-  { to: '/app/workflow', label: 'Research Workflow', icon: GitBranch },
+  { to: '/app/workflow', label: 'Research Pipeline', icon: GitBranch },
   { to: '/app/reports', label: 'Reports & Downloads', icon: FileDown },
   { to: '/app/about', label: 'About the Research', icon: BookOpen },
 ]

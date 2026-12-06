@@ -23,7 +23,7 @@ export default function Dashboard() {
           <ResponsiveContainer width="100%" height="100%"><BarChart data={data} layout="vertical" margin={{ left: 10 }}><CartesianGrid stroke={CHART.grid} horizontal={false} /><XAxis type="number" stroke={CHART.axis} fontSize={11} /><YAxis type="category" dataKey={key} width={110} stroke={CHART.axis} fontSize={11} /><Tooltip contentStyle={CHART.tip} /><Bar dataKey="count" fill={CHART.accent} radius={[0, 6, 6, 0]} /></BarChart></ResponsiveContainer>)
         const sd = d.synergy_distribution
         return (<div className="space-y-6">
-          {d.setup_needed.length > 0 && <Note tone="amber"><b>Setup needed.</b> {d.setup_needed.join(' ')} See the Research Workflow page for the status of every stage.</Note>}
+          {d.setup_needed.length > 0 && <Note tone="amber"><b>Setup needed.</b> {d.setup_needed.join(' ')} See the Research Pipeline page for the status of every stage.</Note>}
           <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-6">
             <Stat icon={Pill} label="Drugs" value={fmtInt(c.drugs)} hint="with structure + DS + DRS" />
             <Stat icon={Dna} label="Cell lines" value={fmtInt(c.cell_lines)} hint="in modelling table" />

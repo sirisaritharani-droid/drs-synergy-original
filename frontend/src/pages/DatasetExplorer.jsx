@@ -10,7 +10,9 @@ const LABELS = { drugcomb: 'DrugComb', gdsc: 'GDSC', lincs: 'LINCS', lincs_signa
 
 export default function DatasetExplorer() {
   const sum = useApi(() => api.datasetsSummary(), [])
-  const [key, setKey] = useState('drugcomb')
+  const [sel, setKey] = useState('drugcomb')
+  const shown = sum.data?.datasets.filter((d) => d.available) ?? []
+  const key = shown.length && !shown.some((d) => d.key === sel) ? shown[0].key : sel
   const [page, setPage] = useState(1); const [search, setSearch] = useState(''); const [drug, setDrug] = useState(''); const [cell, setCell] = useState('')
   const [sort, setSort] = useState(null); const [desc, setDesc] = useState(false); const [dcol, setDcol] = useState(null)
   const meta = sum.data?.datasets.find((d) => d.key === key)
@@ -27,7 +29,7 @@ export default function DatasetExplorer() {
     <>
       <PageHeader title="Dataset Explorer" subtitle="Browse the integrated datasets exactly as the models see them. Statistics are computed from the files on disk." />
       <Async q={sum}>{(s) => (<>
-        <div className="mb-5 flex flex-wrap gap-2">{s.datasets.map((d) => (<button key={d.key} onClick={() => setKey(d.key)} className={`rounded-xl border px-3.5 py-2 text-sm font-medium transition ${key === d.key ? 'border-accent/50 bg-accent/10 text-accent' : 'border-white/10 text-slate-300 hover:bg-white/5'}`}>{LABELS[d.key]}{!d.available && <span className="ml-2 text-[10px] text-amber-300">missing</span>}</button>))}</div>
+        <div className="mb-5 flex flex-wrap gap-2">{(shown.length ? shown : s.datasets).map((d) => (<button key={d.key} onClick={() => setKey(d.key)} className={`rounded-xl border px-3.5 py-2 text-sm font-medium transition ${key === d.key ? 'border-accent/50 bg-accent/10 text-accent' : 'border-white/10 text-slate-300 hover:bg-white/5'}`}>{LABELS[d.key]}</button>))}</div>
         {!ok ? <EmptyState title={`${meta.label} is not available`} message={`${meta.file} has not been generated. ${meta.key === 'lincs' ? 'It is created by src/14_extract_level5_expression.py once the Level 5 GCTX has been downloaded.' : 'Run the pipeline steps in the README.'}`} hint="python -m drs.cli all" /> : (
           <div className="space-y-5">
             <Card title={meta.label} subtitle={meta.description} action={<a className="btn-ghost !py-2" href={api.downloadUrl(key)}><Download size={15} />Download CSV</a>}>

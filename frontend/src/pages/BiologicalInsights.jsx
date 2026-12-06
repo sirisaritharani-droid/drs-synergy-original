@@ -30,7 +30,7 @@ export default function BiologicalInsights() {
       {drugs.error && <ErrorState error={drugs.error} />}
       {drugs.data && opts.length === 0 && <EmptyState title="No drugs with signatures" message="Run the pipeline to build DS and DRS." hint="PYTHONPATH=src python -m drs.cli all" />}
       {opts.length > 0 && (<div className="space-y-5">
-        <Card><div className="grid gap-4 md:grid-cols-3"><div className="md:col-span-2"><Combobox id="bio-drug" label="Drug" options={opts} value={drug} onChange={setDrug} /></div>
+        <Card className="relative z-20"><div className="grid gap-4 md:grid-cols-3"><div className="md:col-span-2"><Combobox id="bio-drug" label="Drug" options={opts} value={drug} onChange={setDrug} /></div>
           <div><label className="label" htmlFor="kind">Signature</label><select id="kind" className="input" value={kind} onChange={(e) => setKind(e.target.value)}><option value="drs">DRS (resistance)</option><option value="drs_median">DRS (paper median-split)</option><option value="ds">DS (average response)</option></select></div></div></Card>
         <div className="grid gap-5 lg:grid-cols-3">
           <Card title="Structure"><Molecule drugKey={drug} name={name} /></Card>

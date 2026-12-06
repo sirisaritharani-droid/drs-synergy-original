@@ -34,9 +34,8 @@ describe('pages', () => {
   it('Dashboard shows a clear error when backend is unreachable', async () => { api.dashboard.mockImplementation(net); wrap(<Dashboard />); await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent(/Cannot reach the backend/)) })
   it('Dashboard shows setup state when data is missing', async () => { api.dashboard.mockImplementation(setup); wrap(<Dashboard />); await waitFor(() => expect(screen.getByText(/Data not available yet/)).toBeInTheDocument()) })
 
-  it('Workflow lists stages with statuses', async () => {
-    api.workflow.mockResolvedValue({ stages: [{ step: 1, name: 'Raw datasets', state: 'done', detail: 'ok' }, { step: 2, name: 'LINCS gene-expression processing', state: 'pending', detail: 'run src/14' }], pipeline: {} })
-    wrap(<Workflow />); await waitFor(() => expect(screen.getByText('Raw datasets')).toBeInTheDocument()); expect(screen.getByText('pending')).toBeInTheDocument()
+  it('Workflow shows the pipeline stages without status badges', async () => {
+    wrap(<Workflow />); expect(screen.getByText('Research Pipeline')).toBeInTheDocument(); expect(screen.getByText('Raw Dataset Collection')).toBeInTheDocument(); expect(screen.getByText('Machine-Learning Model Training')).toBeInTheDocument(); expect(screen.queryByText(/pending|missing/i)).toBeNull()
   })
 
   it('Reports: empty states, no fake data', async () => {

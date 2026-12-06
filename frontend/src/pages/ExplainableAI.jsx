@@ -11,7 +11,7 @@ export default function ExplainableAI() {
   const [mid, setMid] = useState('')
   const [pid, setPid] = useState('')
   const [feat, setFeat] = useState(0)
-  useEffect(() => { if (explainable.length && !mid) setMid((explainable.find((m) => m.config === 'multimodal') || explainable[0]).id) }, [explainable, mid])
+  useEffect(() => { if (explainable.length && !mid) setMid((explainable.find((m) => m.config === 'multimodal' && m.model === 'xgb') || explainable.find((m) => m.config === 'multimodal') || explainable[0]).id) }, [explainable, mid])
   const g = useApi(() => api.shapGlobal(mid), [mid], { enabled: !!mid })
   const loc = useApi(() => api.explain({ prediction_id: Number(pid), top: 15 }), [pid], { enabled: !!pid })
   const bars = (rows, k, name) => (<div style={{ height: Math.max(200, rows.length * 24) }}><ResponsiveContainer width="100%" height="100%"><BarChart data={rows.map((r) => ({ n: name(r), v: r[k] })).reverse()} layout="vertical"><CartesianGrid stroke={CHART.grid} horizontal={false} /><XAxis type="number" stroke={CHART.axis} fontSize={11} /><YAxis type="category" dataKey="n" width={150} stroke={CHART.axis} fontSize={10} /><Tooltip contentStyle={CHART.tip} /><Bar dataKey="v" fill={CHART.accent} radius={3} /></BarChart></ResponsiveContainer></div>)
